@@ -1,0 +1,20 @@
+<Application x:Class="ZERO.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <!--
+        ShutdownMode is OnExplicitShutdown, not OnLastWindowClose: this app has
+        no "main" window in the traditional sense. The ReticleOverlayWindow is
+        always alive in the background, and the ControllerWindow opens/closes
+        on the Controller keybind without that ever being allowed to quit the
+        app. Only the tray icon's Exit item (see App.xaml.cs) actually shuts
+        down, via Application.Current.Shutdown().
+    -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/ContextMenuStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

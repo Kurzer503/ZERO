@@ -1,0 +1,21 @@
+<Window x:Class="ZERO.Views.ReticleOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ZERO.Views"
+        Title="ZERO Reticle"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual">
+    <!--
+        This window is always click-through (WS_EX_TRANSPARENT | WS_EX_LAYERED,
+        set in code-behind on SourceInitialized - not expressible purely in
+        XAML) and always topmost, hardcoded, not user-configurable. Per Dirk:
+        "reticles will always be pushed to the front" - unlike the Controller
+        window, there is deliberately no "keep on top" toggle for this one.
+    -->
+    <local:ReticleSurface x:Name="Surface" />
+</Window>

@@ -1,0 +1,228 @@
+<Window x:Class="ZERO.Views.ControllerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ZERO.Views"
+        Title="ZERO Controller"
+        Width="280"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Foreground="#E8E8EC"
+        FontFamily="Segoe UI"
+        SizeToContent="Manual">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1A1C21" Offset="0" />
+            <GradientStop Color="#101114" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid x:Name="RootGrid" Background="Transparent" MouseRightButtonUp="RootGrid_MouseRightButtonUp">
+    <Border BorderBrush="#2C2F36" BorderThickness="1,0,1,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="14,14,14,16">
+
+                <!-- ============ header / drag handle ============ -->
+                <StackPanel x:Name="HeaderPanel" Margin="0,0,0,14" Cursor="SizeAll" Background="Transparent"
+                            MouseLeftButtonDown="HeaderPanel_MouseLeftButtonDown"
+                            MouseMove="HeaderPanel_MouseMove"
+                            MouseLeftButtonUp="HeaderPanel_MouseLeftButtonUp">
+                    <TextBlock Text="ZERO — Reticle Interface" FontSize="13" FontWeight="SemiBold" Foreground="#E8E8EC" />
+                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                        <Ellipse x:Name="VersionDot" Width="6" Height="6" Fill="#39FF14" VerticalAlignment="Center" Margin="0,0,5,0" />
+                        <TextBlock x:Name="VersionText" Text="v0.6.1" FontSize="10" Foreground="#93979F" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ============ reticle editor ============ -->
+                <StackPanel Margin="0,0,0,14">
+                    <TextBlock Text="RETICLE EDITOR" HorizontalAlignment="Center" FontSize="10"
+                               Foreground="#93979F" Margin="0,0,0,10" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="PrevButton" Grid.Column="0" Content="‹" Width="24" Height="24"
+                                VerticalAlignment="Center" Background="#1E2025" Foreground="#E8E8EC"
+                                BorderBrush="#2C2F36" Click="PrevButton_Click" />
+                        <Border Grid.Column="1" Width="128" Height="128" Background="Black" BorderBrush="#2C2F36"
+                                BorderThickness="1" CornerRadius="7" HorizontalAlignment="Center" Cursor="Hand"
+                                MouseLeftButtonDown="Preview_MouseLeftButtonDown"
+                                MouseLeftButtonUp="Preview_MouseLeftButtonUp">
+                            <local:ReticleSurface x:Name="PreviewSurface" Width="128" Height="128" />
+                        </Border>
+                        <Button x:Name="NextButton" Grid.Column="2" Content="›" Width="24" Height="24"
+                                VerticalAlignment="Center" Background="#1E2025" Foreground="#E8E8EC"
+                                BorderBrush="#2C2F36" Click="NextButton_Click" />
+                    </Grid>
+
+                    <TextBlock x:Name="ReticleNameText" Text="1 Dot" HorizontalAlignment="Center" FontSize="13"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ReticleIndexText" Text="1 of 19" HorizontalAlignment="Center" FontSize="10"
+                               Foreground="#93979F" Margin="0,1,0,0" />
+                    <TextBlock x:Name="PresetBadgeText" Text="SAVED PRESET" HorizontalAlignment="Center"
+                               FontSize="8.5" Foreground="#FFCF7B" Margin="0,4,0,0" Visibility="Collapsed" />
+
+                    <Border x:Name="NoteBox" Background="#14161A" BorderBrush="#2C2F36" BorderThickness="1"
+                            CornerRadius="5" Padding="7,6" Margin="0,8,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="NoteText" FontSize="10" Foreground="#93979F" TextWrapping="Wrap"
+                                   FontStyle="Italic" />
+                    </Border>
+
+                    <!-- Size -->
+                    <StackPanel Margin="0,10,0,0">
+                        <Grid>
+                            <TextBlock Text="Size" FontSize="10.5" Foreground="#93979F" />
+                            <TextBlock x:Name="SizeValueText" Text="1.00×" FontSize="10.5" Foreground="#5B9DFF"
+                                       HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                        </Grid>
+                        <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="1.8" SmallChange="0.01"
+                                LargeChange="0.1" ValueChanged="SizeSlider_ValueChanged" />
+                    </StackPanel>
+
+                    <!-- Inner -->
+                    <StackPanel x:Name="InnerFieldPanel" Margin="0,7,0,0">
+                        <Grid>
+                            <TextBlock Text="Inner" FontSize="10.5" Foreground="#93979F" />
+                            <TextBlock x:Name="InnerValueText" Text="1.00×" FontSize="10.5" Foreground="#5B9DFF"
+                                       HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                        </Grid>
+                        <Slider x:Name="InnerSlider" Minimum="0.4" Maximum="2.2" SmallChange="0.01"
+                                LargeChange="0.1" ValueChanged="InnerSlider_ValueChanged" />
+                    </StackPanel>
+
+                    <!-- Outer -->
+                    <StackPanel x:Name="OuterFieldPanel" Margin="0,7,0,0">
+                        <Grid>
+                            <TextBlock Text="Outer" FontSize="10.5" Foreground="#93979F" />
+                            <TextBlock x:Name="OuterValueText" Text="1.00×" FontSize="10.5" Foreground="#5B9DFF"
+                                       HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                        </Grid>
+                        <Slider x:Name="OuterSlider" Minimum="0.4" Maximum="2.2" SmallChange="0.01"
+                                LargeChange="0.1" ValueChanged="OuterSlider_ValueChanged" />
+                    </StackPanel>
+
+                    <!-- colors -->
+                    <Grid Margin="0,10,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel x:Name="InnerColorPanel" Grid.Column="0" Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="Inner color" FontSize="10" Foreground="#93979F" VerticalAlignment="Center"
+                                       Margin="0,0,6,0" />
+                            <Border x:Name="InnerColorSwatch" Width="26" Height="22" BorderBrush="#2C2F36"
+                                    BorderThickness="1" CornerRadius="4" Cursor="Hand" Background="#39FF14"
+                                    MouseLeftButtonDown="InnerColorSwatch_MouseLeftButtonDown" />
+                        </StackPanel>
+                        <StackPanel x:Name="OuterColorPanel" Grid.Column="1" Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="10,0,0,0">
+                            <TextBlock Text="Outer color" FontSize="10" Foreground="#93979F" VerticalAlignment="Center"
+                                       Margin="0,0,6,0" />
+                            <Border x:Name="OuterColorSwatch" Width="26" Height="22" BorderBrush="#2C2F36"
+                                    BorderThickness="1" CornerRadius="4" Cursor="Hand" Background="#39FF14"
+                                    MouseLeftButtonDown="OuterColorSwatch_MouseLeftButtonDown" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- rotate -->
+                    <Grid x:Name="RotateRow" Margin="0,0,0,10" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="RotationText" Grid.Column="0" Text="Rotation: 0°" FontSize="10.5"
+                                   Foreground="#93979F" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="Rotate 90°" Padding="8,4" FontSize="10.5"
+                                Background="#1E2025" Foreground="#E8E8EC" BorderBrush="#2C2F36"
+                                Click="RotateButton_Click" />
+                    </Grid>
+
+                    <!-- presets -->
+                    <TextBlock Text="PRESETS" FontSize="10" Foreground="#93979F" Margin="0,2,0,6" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="PresetNameBox" Grid.Column="0" Background="#0E0F12" Foreground="#E8E8EC"
+                                 BorderBrush="#2C2F36" BorderThickness="1" Padding="6,4" FontSize="11"
+                                 VerticalContentAlignment="Center" Margin="0,0,6,0" />
+                        <Button Grid.Column="1" Content="Save" Padding="9,5" FontSize="10.5" Background="#24406B"
+                                Foreground="#CFE0FF" BorderBrush="#5B9DFF" Click="SavePresetButton_Click" />
+                    </Grid>
+                    <StackPanel x:Name="PresetListPanel" />
+                </StackPanel>
+
+                <Border BorderBrush="#2C2F36" BorderThickness="0,1,0,0" Margin="0,0,0,14" />
+
+                <!-- ============ appearance ============ -->
+                <StackPanel Margin="0,0,0,14">
+                    <TextBlock Text="APPEARANCE" FontSize="10" Foreground="#93979F" Margin="0,0,0,8" />
+                    <Grid>
+                        <TextBlock Text="Opacity" FontSize="10.5" Foreground="#93979F" />
+                        <TextBlock x:Name="OpacityValueText" Text="100%" FontSize="10.5" Foreground="#5B9DFF"
+                                   HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                    </Grid>
+                    <Slider x:Name="OpacitySlider" Minimum="10" Maximum="100" SmallChange="1" LargeChange="5"
+                            ValueChanged="OpacitySlider_ValueChanged" />
+                </StackPanel>
+
+                <Border BorderBrush="#2C2F36" BorderThickness="0,1,0,0" Margin="0,0,0,14" />
+
+                <!-- ============ hotkeys ============ -->
+                <StackPanel>
+                    <TextBlock Text="HOTKEYS" FontSize="10" Foreground="#93979F" Margin="0,0,0,8" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Controller" FontSize="10.5" Foreground="#93979F" />
+                            <TextBlock x:Name="ControllerKeybindText" Text="Tab" FontSize="11" Foreground="#E8E8EC"
+                                       FontFamily="Consolas" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Change…" Padding="8,4" FontSize="10.5" Background="#1E2025"
+                                Foreground="#E8E8EC" BorderBrush="#2C2F36" VerticalAlignment="Center"
+                                Click="ChangeControllerKeybind_Click" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Reticle" FontSize="10.5" Foreground="#93979F" />
+                            <TextBlock x:Name="ReticleKeybindText" Text="Ctrl+R" FontSize="11" Foreground="#E8E8EC"
+                                       FontFamily="Consolas" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Change…" Padding="8,4" FontSize="10.5" Background="#1E2025"
+                                Foreground="#E8E8EC" BorderBrush="#2C2F36" VerticalAlignment="Center"
+                                Click="ChangeReticleKeybind_Click" />
+                    </Grid>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+
+        <!-- ============ auto-update overlay ============ -->
+        <!-- Shown by App.xaml.cs while an automatically-detected update is being
+             downloaded and swapped in - there is no manual "check/update" UI
+             anywhere in the app (per Dirk), so this is the ONLY update-related
+             UI that ever appears, and only for the few seconds an update takes
+             to apply before the app closes and relaunches itself. -->
+        <Border x:Name="UpdatingOverlay" Background="#D9000000" Visibility="Collapsed" IsHitTestVisible="True">
+            <TextBlock Text="U P D A T I N G" FontSize="13" FontWeight="Bold" Foreground="#E8E8EC"
+                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0" />
+        </Border>
+    </Grid>
+</Window>
